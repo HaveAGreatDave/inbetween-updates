@@ -1,0 +1,10 @@
+// Puts together the full Windows download from the newest signed update in this repository.
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { extractAll } from '@electron/asar'; import { packager } from '@electron/packager';
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.dirname(here), ELECTRON = '45.8.2', KEY = 'MCowBQYDK2VwAyEA0jjMW4RETrKIwVcHZrmBe8cm7zWWWQXDx1vaAIhswzo=';
+const m = JSON.parse(fs.readFileSync(path.join(root, 'latest.json'), 'utf8')), d = JSON.parse(m.data), file = path.join(root, path.basename(d.file)), body = fs.readFileSync(file);
+if (!crypto.verify(null, Buffer.from(m.data), crypto.createPublicKey({ key: Buffer.from(KEY, 'base64'), format: 'der', type: 'spki' }), Buffer.from(m.sig, 'base64'))) throw new Error('latest.json is not signed by Inbetween');
+if (crypto.createHash('sha256').update(body).digest('hex') !== d.sha256) throw new Error(d.file + ' does not match latest.json'); if (Number(ELECTRON.split('.')[0]) < d.electron) throw new Error('This version needs a newer Electron');
+const app = path.join(here, 'app'), dist = path.join(here, 'dist'); for (const p of [app, dist]) fs.rmSync(p, { recursive: true, force: true }); extractAll(file, app);
+const [out] = await packager({ dir: app, out: dist, name: 'Inbetween', platform: 'win32', arch: 'x64', electronVersion: ELECTRON, icon: path.join(here, 'icon.ico'), asar: true, prune: false, appVersion: d.version, appCopyright: 'Copyright 2026 David Lacey', win32metadata: { CompanyName: 'David Lacey', FileDescription: 'Inbetween', ProductName: 'Inbetween' } });
+fs.writeFileSync(path.join(out, 'Read me first.txt'), fs.readFileSync(path.join(here, 'Read me first.txt'), 'utf8').replace(/Inbetween \d+\.\d+\.\d+/, 'Inbetween ' + d.version)); fs.renameSync(out, path.join(dist, 'Inbetween-' + d.version));
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${d.version}\n`); console.log('Built', d.version);

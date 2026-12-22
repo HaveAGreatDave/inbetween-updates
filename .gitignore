@@ -1,0 +1,5 @@
+build/node_modules/
+build/app/
+build/dist/
+*.zip
+*.pem

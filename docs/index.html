@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbetween: 2D animation, from key drawings to every frame</title>
+<meta name="description" content="You draw the key poses. Inbetween draws the frames between them, as lines you can edit. For Windows, and works with Blender's Grease Pencil.">
+<meta property="og:title" content="Inbetween"><meta property="og:description" content="You draw the key poses. Inbetween draws the frames between them."><meta property="og:image" content="https://haveagreatdave.github.io/inbetween-updates/card.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#aeeada"><link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(fonts/geist-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Geist;font-weight:500;src:url(fonts/geist-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Geist;font-weight:600;src:url(fonts/geist-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+/* Pim's own colours: mint skin, graphite suit, orange antenna, on white animation paper */
+:root{--mint:#aeeada;--suit:#2b2f40;--soft:#46506a;--live:#ff6236;--paper:#fff;--line:#7fc9b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mint);color:var(--suit);font:400 18px/1.55 Geist,"Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+a{color:inherit;text-decoration-thickness:2px;text-decoration-color:var(--live);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--suit);outline-offset:4px;border-radius:4px}
+.brand{display:flex;align-items:center;gap:11px;padding:26px 0;font-size:25px;font-weight:600;letter-spacing:-.03em}.brand svg{width:34px;height:34px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:14px 0 76px}
+h1{font-size:clamp(42px,5.4vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0 0 24px;text-wrap:balance}
+.hero p{font-size:20px;line-height:1.5;margin:0 0 30px;max-width:33ch}
+.get{display:inline-flex;align-items:center;min-height:60px;padding:0 28px;border-radius:12px;background:var(--live);color:#1d1f2b;font-size:20px;font-weight:600;letter-spacing:-.01em;text-decoration:none}.get:hover{background:#ff7650}.get:active{transform:translateY(1px)}
+.hero .small{font-size:16px;margin:16px 0 0;color:var(--soft);max-width:none}
+/* a sheet of animation paper, with the holes that keep every drawing lined up */
+.sheet{position:relative;background:var(--paper);border-radius:5px;padding:54px 30px 24px;box-shadow:0 2px 0 #94d8c6,7px 9px 0 -1px #d4f5ec,8px 11px 0 -1px #94d8c6,14px 18px 0 -2px #d4f5ec,15px 20px 0 -2px #94d8c6}
+.pegs{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:min(110px,17vw)}.pegs i{background:var(--mint);height:14px;width:46px;border-radius:7px}.pegs i:nth-child(2){width:14px}
+#stage{display:block;width:100%;aspect-ratio:1.42;touch-action:pan-y;cursor:ew-resize}
+.chart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px;font-weight:500;line-height:1.2}.chart span:first-child{color:#c23318}.chart span:last-child{color:#1478aa;text-align:right}
+.track{position:relative;height:48px}.track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.track input:focus-visible+svg .knob{stroke:var(--suit);stroke-width:3}
+.does{background:var(--paper);padding:76px 0 80px}h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.035em;font-weight:600;margin:0 0 36px;max-width:20ch;text-wrap:balance}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:0;padding:0;list-style:none}.four canvas{display:block;width:100%;aspect-ratio:.94}.four h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:14px 0 6px}.four p{margin:0;font-size:16px;color:var(--soft)}
+.start{padding:76px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.start h2{margin:0}
+.start ol{margin:0;padding:0;list-style:none;counter-reset:n}.start li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:2px solid var(--line)}.start li::before{content:counter(n);font-size:22px;line-height:1.3;font-weight:600}.start li b{display:block;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em}.start li p{margin:4px 0 0;max-width:58ch}
+.start .get{margin-top:28px}
+footer{background:var(--suit);color:#e8ecf4;padding:40px 0 46px;font-size:16px}footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px}footer p{margin:0;max-width:62ch}footer b{font-weight:600;font-size:20px;letter-spacing:-.015em}footer .fine{color:#b3bbd0}
+@media(max-width:920px){.hero,.start,footer .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero{padding-bottom:64px}.hero p{max-width:42ch}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.start{gap:28px}}
+@media(max-width:520px){.wrap{width:calc(100% - 36px)}.sheet{padding:48px 14px 16px;margin-right:12px}.chart{gap:8px;font-size:14px}.four{gap:26px 18px}.get{width:100%;justify-content:center}.does,.start{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M16 27L5.4 9.2M16 27L26.6 9.2" stroke="currentColor"/><path d="M16 27V5.5" stroke="var(--live)"/></svg>Inbetween</div></header>
+<main>
+<section class="wrap hero"><div><h1>You draw the big moments. Pim fills in the rest.</h1><p>Inbetween makes the frames between your key drawings, as real lines you can edit.</p><a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a><p class="small">Windows 10 and 11, 64-bit. About 158 MB. Test version.</p></div>
+<div class="sheet"><div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="stage" role="img" aria-label="Pim, a small green alien, moving between two key poses drawn in red and blue outline"></canvas>
+<div class="chart"><span>Key pose</span><div class="track"><input type="range" id="t" min="0" max="100" value="50" aria-label="Move Pim between the two key poses"><svg id="ticks" aria-hidden="true"></svg></div><span>Key pose</span></div></div></section>
+<section class="does"><div class="wrap"><h2>One flat drawing goes a long way</h2><ul class="four">
+<li><canvas data-fig="bones" role="img" aria-label="Pim dancing, with his skeleton showing"></canvas><h3>Pose it like a puppet</h3><p>Give a drawing a skeleton in a few clicks. People, animals, plants and props all work.</p></li>
+<li><canvas data-fig="turn" role="img" aria-label="Pim with his head turned to the side"></canvas><h3>Turn it in 3D</h3><p>A head can look around, nod or bow, without being drawn again.</p></li>
+<li><canvas data-fig="face" role="img" aria-label="Pim with his eyes closed and mouth open"></canvas><h3>Blink, talk and react</h3><p>Swap eyes and mouths, or slide between whole expressions.</p></li>
+<li><canvas data-fig="jump" role="img" aria-label="Pim jumping with his arms up"></canvas><h3>Take it anywhere</h3><p>Send frames to and from Blender’s Grease Pencil, or save video, PNG or SVG.</p></li></ul></div></section>
+<section class="wrap start"><h2>Up and running in a minute</h2><div><ol>
+<li><div><b>Unzip the whole folder</b><p>The app won’t start from inside the zip.</p></div></li>
+<li><div><b>Double-click Inbetween.exe</b><p>Nothing gets installed. This test version isn’t signed yet, so Windows may stop to check with you. If you’re happy to run it, choose More info, then Run anyway.</p></div></li>
+<li><div><b>Let Pim show you around</b><p>He offers a short tour the first time. After that, the app updates itself.</p></div></li></ol>
+<a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a></div></section>
+</main>
+<footer><div class="wrap"><p><b>Developed by David Lacey</b></p><p class="fine">Made with Claude and built on Electron. Inbetween is an independent project, not affiliated with or endorsed by Anthropic, the OpenJS Foundation or the Blender Foundation. When it starts, the app asks GitHub whether there’s a newer version. Your drawings stay on your computer.</p></div></footer>
+<script src="engine.js"></script><script src="files.js"></script><script src="page.js"></script>
+</body></html>

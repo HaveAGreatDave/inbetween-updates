@@ -1,0 +1,27 @@
+# Run by hand from the Actions tab: builds the full Windows download and puts it on the Releases page.
+name: Make the Windows download
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: build
+      - id: make
+        run: node build/build.mjs
+      - run: cd build/dist && zip -qr -9 ../../Inbetween-Windows.zip "Inbetween-$V"
+        env:
+          V: ${{ steps.make.outputs.version }}
+      - run: |
+          if gh release view "v$V" > /dev/null 2>&1; then gh release upload "v$V" Inbetween-Windows.zip --clobber
+          else gh release create "v$V" Inbetween-Windows.zip --title "Inbetween $V for Windows" --notes "Unzip the whole folder, then double-click Inbetween.exe. For Windows 10 and 11, 64-bit. This test version isn't signed yet, so Windows may check with you the first time."; fi
+        env:
+          V: ${{ steps.make.outputs.version }}
+          GH_TOKEN: ${{ github.token }}

@@ -1,5 +1,7 @@
-# Inbetween updates
+# Inbetween
 
-The Inbetween app downloads its updates from here by itself. There is nothing to install from this page.
+Inbetween is a 2D animation app for Windows. You draw the key poses, and it makes the frames between them.
 
-Inbetween is a 2D animation in-betweening app, developed by David Lacey.
+**[Get Inbetween](https://haveagreatdave.github.io/inbetween-updates/)**
+
+The app also downloads its updates from this page by itself. Developed by David Lacey.
