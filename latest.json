@@ -1,4 +1,4 @@
 {
- "data": "{\"version\":\"0.7.0\",\"file\":\"inbetween-0.7.0.asar\",\"sha256\":\"e9184c92f82cee34854fbc3b2a3632b37e975b414d379138f4228da2598d2581\",\"size\":619851,\"electron\":45,\"notes\":[\"Inbetween now updates itself when it starts\"]}",
- "sig": "TFyCB6zLep62A1f3kz8uHg92R/z9WC+aq1zfOvYS7s4Prx5eSAC9HNt6Mj6nv8fUTmCv3bOsoR4FpOZnopC5CA=="
+ "data": "{\"version\":\"1.1.1\",\"file\":\"inbetween-1.1.1.asar\",\"sha256\":\"a5eff8d075f51882fabee29a3e7ce1a11e88bf1d36a83a847d268190cf742554\",\"size\":798182,\"electron\":45,\"notes\":[\"Scenes: several characters in one shot, each with its own movement\",\"Backgrounds at different distances, with a camera that pans, zooms and follows\",\"A guided tour for making scenes\",\"Copy a performance from one character to another\",\"Act it out: film yourself and get rough key poses\",\"Walk builder, looping GIFs and one-press skeleton setup\"]}",
+ "sig": "yQ2CjVoKNy9VtdyEnh5T/z90EThZRhKcu6Om2DBlCZ89G9xiKTDzNEtc02Cdx3sDNzwpZQ3ORupFIP5hLPagCQ=="
 }
