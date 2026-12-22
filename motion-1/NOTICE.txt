@@ -1,0 +1,3 @@
+These files are MediaPipe Pose (@mediapipe/pose 0.5.1675469404), by Google and the MediaPipe Authors.
+They are used by Inbetween's "Act it out", unchanged, under the Apache License 2.0. See LICENSE.txt.
+Source: https://github.com/google-ai-edge/mediapipe
