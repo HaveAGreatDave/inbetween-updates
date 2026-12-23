@@ -1,4 +1,4 @@
-Inbetween 0.7.0 - test version for Windows 10 and 11 (64-bit)
+Inbetween 1.1.2 - test version for Windows 10 and 11 (64-bit)
 
 1. Unzip the whole folder first. The app will not start from inside the zip.
 2. Double-click Inbetween.exe. Nothing gets installed.

@@ -1,4 +1,4 @@
 {
- "data": "{\"version\":\"1.1.1\",\"file\":\"inbetween-1.1.1.asar\",\"sha256\":\"a5eff8d075f51882fabee29a3e7ce1a11e88bf1d36a83a847d268190cf742554\",\"size\":798182,\"electron\":45,\"notes\":[\"Scenes: several characters in one shot, each with its own movement\",\"Backgrounds at different distances, with a camera that pans, zooms and follows\",\"A guided tour for making scenes\",\"Copy a performance from one character to another\",\"Act it out: film yourself and get rough key poses\",\"Walk builder, looping GIFs and one-press skeleton setup\"]}",
- "sig": "yQ2CjVoKNy9VtdyEnh5T/z90EThZRhKcu6Om2DBlCZ89G9xiKTDzNEtc02Cdx3sDNzwpZQ3ORupFIP5hLPagCQ=="
+ "data": "{\"version\":\"1.1.2\",\"file\":\"inbetween-1.1.2.asar\",\"sha256\":\"b7519d1b6302ae9ebf5ca833553bb3edfb62445a2dfcf79075e6e95887040565\",\"size\":803832,\"electron\":45,\"notes\":[\"Shows itself if it gets stuck while starting, and says what to do\",\"Starts without the graphics hardware if the last start didn't finish\",\"Opening it twice no longer counts against an update\"]}",
+ "sig": "h23gxiX7MOTPZ/yLeFBQTiJIomiFhROP5DSsVhzEUcq1iFAnOLDWNzNdbwz2GDKjWoCo1v3cHerMcXSpfJc8AA=="
 }
