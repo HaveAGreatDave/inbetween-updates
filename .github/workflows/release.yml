@@ -1,6 +1,14 @@
-# Run by hand from the Actions tab: builds the full Windows download and puts it on the Releases page.
+# Runs by itself whenever an update goes out (latest.json changes), and can still be run by hand from the Actions tab.
+# Builds the full Windows download and puts it on the Releases page.
 name: Make the Windows download
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [latest.json, .github/workflows/release.yml]
+concurrency:
+  group: windows-download
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
