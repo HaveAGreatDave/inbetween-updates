@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "description": "Puts together the full Windows download", "dependencies": { "@electron/asar": "4.3.4", "@electron/packager": "20.3.1" } }

@@ -1,0 +1,26 @@
+# Builds the coming version, opens it on a real Windows computer and takes pictures. Only runs on this branch.
+name: Check that it opens on Windows
+on:
+  push:
+    branches: [windows-check]
+permissions:
+  contents: write
+jobs:
+  open:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: build
+      - run: node build/build.mjs
+      - shell: pwsh
+        run: ./check.ps1
+      - shell: bash
+        if: always()
+        run: |
+          git config user.name "windows check" && git config user.email "actions@users.noreply.github.com"
+          git add -f out && git commit -qm "Pictures" && git push -q

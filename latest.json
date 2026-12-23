@@ -1,0 +1,4 @@
+{
+ "data": "{\"version\":\"1.1.2\",\"file\":\"inbetween-1.1.2.asar\",\"sha256\":\"b7519d1b6302ae9ebf5ca833553bb3edfb62445a2dfcf79075e6e95887040565\",\"size\":803832,\"electron\":45,\"notes\":[\"Shows itself if it gets stuck while starting, and says what to do\",\"Starts without the graphics hardware if the last start didn't finish\",\"Opening it twice no longer counts against an update\"]}",
+ "sig": "h23gxiX7MOTPZ/yLeFBQTiJIomiFhROP5DSsVhzEUcq1iFAnOLDWNzNdbwz2GDKjWoCo1v3cHerMcXSpfJc8AA=="
+}
