@@ -32,7 +32,7 @@ h1{font-size:clamp(42px,5.4vw,76px);line-height:.98;letter-spacing:-.045em;font-
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:0;padding:0;list-style:none}.four canvas{display:block;width:100%;aspect-ratio:.94}.four h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:14px 0 6px}.four p{margin:0;font-size:16px;color:var(--soft)}
 .start{padding:76px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.start h2{margin:0}
 .start ol{margin:0;padding:0;list-style:none;counter-reset:n}.start li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:2px solid var(--line)}.start li::before{content:counter(n);font-size:22px;line-height:1.3;font-weight:600}.start li b{display:block;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em}.start li p{margin:4px 0 0;max-width:58ch}
-.start .get{margin-top:28px}
+.start .get{margin-top:28px}.start .ver{font-size:16px;margin:14px 0 0;color:var(--soft)}
 footer{background:var(--suit);color:#e8ecf4;padding:40px 0 46px;font-size:16px}footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px}footer p{margin:0;max-width:62ch}footer b{font-weight:600;font-size:20px;letter-spacing:-.015em}footer .fine{color:#b3bbd0}
 @media(max-width:920px){.hero,.start,footer .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero{padding-bottom:64px}.hero p{max-width:42ch}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.start{gap:28px}}
 @media(max-width:520px){.wrap{width:calc(100% - 36px)}.sheet{padding:48px 14px 16px;margin-right:12px}.chart{gap:8px;font-size:14px}.four{gap:26px 18px}.get{width:100%;justify-content:center}.does,.start{padding:56px 0}}
@@ -40,7 +40,7 @@ footer{background:var(--suit);color:#e8ecf4;padding:40px 0 46px;font-size:16px}f
 </style></head><body>
 <header class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M16 27L5.4 9.2M16 27L26.6 9.2" stroke="currentColor"/><path d="M16 27V5.5" stroke="var(--live)"/></svg>Inbetween</div></header>
 <main>
-<section class="wrap hero"><div><h1>You draw the big moments. Pim fills in the rest.</h1><p>Inbetween makes the frames between your key drawings, as real lines you can edit.</p><a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a><p class="small">Windows 10 and 11, 64-bit. About 158 MB. Test version.</p></div>
+<section class="wrap hero"><div><h1>You draw the big moments. Pim fills in the rest.</h1><p>Inbetween makes the frames between your key drawings, as real lines you can edit.</p><a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a><p class="small">Test version<span data-version hidden></span> for Windows 10 and 11, 64-bit. About <span data-size>158</span> MB.</p></div>
 <div class="sheet"><div class="pegs" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="stage" role="img" aria-label="Pim, a small green alien, moving between two key poses drawn in red and blue outline"></canvas>
 <div class="chart"><span>Key pose</span><div class="track"><input type="range" id="t" min="0" max="100" value="50" aria-label="Move Pim between the two key poses"><svg id="ticks" aria-hidden="true"></svg></div><span>Key pose</span></div></div></section>
 <section class="does"><div class="wrap"><h2>One flat drawing goes a long way</h2><ul class="four">
@@ -52,7 +52,7 @@ footer{background:var(--suit);color:#e8ecf4;padding:40px 0 46px;font-size:16px}f
 <li><div><b>Unzip the whole folder</b><p>The app won’t start from inside the zip.</p></div></li>
 <li><div><b>Double-click Inbetween.exe</b><p>Nothing gets installed. This test version isn’t signed yet, so Windows may stop to check with you. If you’re happy to run it, choose More info, then Run anyway.</p></div></li>
 <li><div><b>Let Pim show you around</b><p>He offers a short tour the first time. After that, the app updates itself.</p></div></li></ol>
-<a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a></div></section>
+<a class="get" href="https://github.com/HaveAGreatDave/inbetween-updates/releases/latest/download/Inbetween-Windows.zip">Download for Windows</a><p class="ver">Test version<span data-version hidden></span></p></div></section>
 </main>
 <footer><div class="wrap"><p><b>Developed by David Lacey</b></p><p class="fine">Made with Claude and built on Electron. Inbetween is an independent project, not affiliated with or endorsed by Anthropic, the OpenJS Foundation or the Blender Foundation. When it starts, the app asks GitHub whether there’s a newer version. Your drawings stay on your computer.</p></div></footer>
 <script src="engine.js"></script><script src="files.js"></script><script src="page.js"></script>

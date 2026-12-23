@@ -19,3 +19,12 @@
   input.addEventListener('input', () => take(input.value / 100)); const st = $('stage'); let hold = null; st.addEventListener('pointerdown', e => { hold = [e.clientX, at]; st.setPointerCapture(e.pointerId); own = false; }); st.addEventListener('pointermove', e => { if (hold) take(hold[1] + (e.clientX - hold[0]) / st.clientWidth * 2.4); }); st.addEventListener('pointerup', () => { hold = null; }); st.addEventListener('pointercancel', () => { hold = null; });
   new IntersectionObserver(q => { seen = q[0].isIntersecting; if (seen && own && !raf) raf = requestAnimationFrame(roll); }).observe(st); addEventListener('resize', () => { show(); pictures(); }); show(); pictures(); window.pageReady = true;
 })();
+
+// the version people will actually get, asked of GitHub so it is never out of date. If GitHub doesn't answer, the page just leaves it out
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/HaveAGreatDave/inbetween-updates/releases/latest'); if (!r.ok) return;
+    const d = await r.json(), v = /^v(\d+\.\d+\.\d+)$/.exec(d.tag_name)?.[1], z = d.assets?.find(a => a.name === 'Inbetween-Windows.zip'); if (!v || !z) return;
+    for (const e of document.querySelectorAll('[data-version]')) { e.textContent = ` ${v}`; e.hidden = false; } for (const e of document.querySelectorAll('[data-size]')) e.textContent = Math.round(z.size / 1e6);
+  } catch { }
+})();
