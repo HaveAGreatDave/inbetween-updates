@@ -17,8 +17,10 @@ jobs:
       - run: npm ci
         working-directory: build
       - run: node build/build.mjs
-      - shell: pwsh
-        run: ./check.ps1
+      - run: npm i --no-save playwright@1.56
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1 }
+      - shell: bash
+        run: mkdir -p out && EXE="$(ls -d $PWD/build/dist/*/Inbetween.exe | head -1 | xargs cygpath -w)" node clip.cjs 2>&1 | tee out/log.txt
       - shell: bash
         if: always()
         run: |
