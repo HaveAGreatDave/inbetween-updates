@@ -1,4 +1,4 @@
 {
- "data": "{\"version\":\"1.1.2\",\"file\":\"inbetween-1.1.2.asar\",\"sha256\":\"b7519d1b6302ae9ebf5ca833553bb3edfb62445a2dfcf79075e6e95887040565\",\"size\":803832,\"electron\":45,\"notes\":[\"Shows itself if it gets stuck while starting, and says what to do\",\"Starts without the graphics hardware if the last start didn't finish\",\"Opening it twice no longer counts against an update\"]}",
- "sig": "h23gxiX7MOTPZ/yLeFBQTiJIomiFhROP5DSsVhzEUcq1iFAnOLDWNzNdbwz2GDKjWoCo1v3cHerMcXSpfJc8AA=="
+ "data": "{\"version\":\"1.2.0\",\"file\":\"inbetween-1.2.0.asar\",\"sha256\":\"14bbd68d19285a91154118d55a2dfc0242c602d9b7ff86d96bb49b8d16caa7f7\",\"size\":838149,\"electron\":45,\"notes\":[\"Reference videos: draw or pose over an MP4, one exact still per frame\",\"A filmstrip on the timeline, key moments you can mark, and half and quarter speed\",\"Videos as moving backgrounds\"]}",
+ "sig": "IsLAW3SFAf7UpD/r4N2ZbKdR4u7BQ+ebmbt+c9HJz4wJOTcu1rXTTXfTrN1txc5D44B1pMe7dERCHA6ZeNz8CA=="
 }
