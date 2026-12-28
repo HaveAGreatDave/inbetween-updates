@@ -1,4 +1,4 @@
 {
- "data": "{\"version\":\"1.2.0\",\"file\":\"inbetween-1.2.0.asar\",\"sha256\":\"14bbd68d19285a91154118d55a2dfc0242c602d9b7ff86d96bb49b8d16caa7f7\",\"size\":838149,\"electron\":45,\"notes\":[\"Reference videos: draw or pose over an MP4, one exact still per frame\",\"A filmstrip on the timeline, key moments you can mark, and half and quarter speed\",\"Videos as moving backgrounds\"]}",
- "sig": "IsLAW3SFAf7UpD/r4N2ZbKdR4u7BQ+ebmbt+c9HJz4wJOTcu1rXTTXfTrN1txc5D44B1pMe7dERCHA6ZeNz8CA=="
+ "data": "{\"version\":\"1.3.0\",\"file\":\"inbetween-1.3.0.asar\",\"sha256\":\"b4d23349f6c659d886b8651aaeb260768cb5fdd6e38f15bfa7b9e4e5d41e8baa\",\"size\":957035,\"electron\":45,\"notes\":[\"New drawing studio: brushes, fill, shapes, select, reshape and layers, laid out like a paint program\",\"Start a new animation from a blank page, frame by frame or with key drawings\",\"Pen pressure for drawing tablets\",\"Draw new characters and backgrounds straight into a scene\",\"Blender add-on 1.3 keeps soft edges. Save it again from the Open menu\"]}",
+ "sig": "EcwkyiBimbdk0nuNRY2yPGIxvyjoM9+kV0RZBDoPeKl4cnKvlCYAD7yXmKW6sZb/u+l35LWi6qLGxoIv6FUNAg=="
 }
